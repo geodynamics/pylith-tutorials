@@ -1,0 +1,599 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{mathtools} % equations
+\usepackage{booktabs} % tables
+
+\title{Overview of PyLith v5.0}
+\subtitle{}
+\author{Brad Aagaard\\
+  Matthew Knepley \\
+  Charles Williams}
+\institute{\includegraphics[scale=1.5]{../logos/cig_logo_dots}%
+  \hspace{4em}%
+\raisebox{1em}{\includegraphics[scale=1.0]{../logos/cig_short_pylith}}}
+\date{December 6, 2026}
+
+
+% TODO - Update mesh generator (add HDF5)
+
+% ---------------------------------------------------- CUSTOMIZATION
+\usetheme{CIG}
+\input{style}
+
+% --------------------------------------------------------- DOCUMENT
+\begin{document}
+
+% ------------------------------------------------------------ SLIDE
+\maketitle
+\logo{\includegraphics[height=4.5ex]{../logos/cig_short_pylith}}
+
+
+% ========================================================== SECTION
+\section{Introduction}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}[t]
+\frametitle{People}
+
+{\scriptsize
+\begin{tabular}{p{0.48\textwidth}p{0.48\textwidth}}
+  \begin{minipage}{2.5cm}
+    \includegraphics[height=2.5cm]{figs/brad.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}{0.3\textwidth}
+     {\bf Brad Aagaard} \\ U.S. Geological Survey
+  \end{minipage} &
+\begin{minipage}{2.5cm}
+    \includegraphics[height=2.5cm]{figs/charles.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}{0.3\textwidth}
+     {\bf Charles Williams} \\ Earth Sciences New Zealand (formerly GNS Science)
+  \end{minipage}
+   \\[2cm]
+\begin{minipage}{2.5cm}
+    \includegraphics[height=2.5cm]{figs/matt.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}{0.3\textwidth}
+{\bf Matt Knepley} \\ Univ. at Buffalo
+  \end{minipage} &
+      \\
+\end{tabular}}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{What is PyLith?}
+  \summary{}
+
+  \begin{itemize}
+    \hitem{Open-source community code for crustal deformation modeling with a focus on earthquake faulting}
+    \begin{itemize}
+    \item Developers seek to build and maintain a robust, flexible code for a broad user base.
+    \item Developers engage the community in setting priorities for code features and capabilities.
+    \item Developers work with users who want to contribute code enhancements.
+    \end{itemize}
+    \hitem{Goal: Accessible to new users with limited experience without impeding flexibility needed by advanced users.}
+    \begin{itemize}
+    \item Many components have default settings that work for the most common use cases.
+    \item Advanced users can assemble complex simulations by combining and adding new components.
+    \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{What is PyLith used for?}
+  \summary{Primary use cases}
+
+  \begin{itemize}
+  \item Forward modeling of viscoelastic relaxation following earthquakes
+  \item Generating static Green's functions for 3D structure (inverting for interseismic deformation or static coseismic slip)
+  \item Forward modeling of quasi-static slip on faults with friction
+  \item Forward modeling of dynamic (inertia) slip on faults with friction\\
+  \noindent\vdots
+\end{itemize}
+
+\end{frame}
+
+
+% ========================================================== SECTION
+\section{PyLith v5.0}
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{PyLith v5.0}
+  \summary{}
+
+  \begin{itemize}
+  \item Most features from v2.2 have been reimplemented, tested, and documented
+  \item A few additional features and under-the-hood improvements are almost ready
+    \begin{itemize}
+    \item Elasticity with inertia and prescribed fault slip
+    \end{itemize}
+  \item A few major features in v2.2 have not yet been implemented
+    \begin{itemize}
+    \item Spontaneous fault rupture (fault friction)
+    \item Small strain formulation for elasticity
+    \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+
+\newcommand{\statuslater}[1]{{\color{purple}#1}}
+\newcommand{\statusdone}[1]{{\color{green}#1}}
+\newcommand{\statusbuggy}[1]{{\color{red}#1}}
+\newcommand{\statusinprogress}[1]{{\color{orange}#1}}
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{PyLith v5.0: Governing Equations}
+  \summary{}
+
+  Elasticity
+  \begin{itemize}
+  \item \statusdone{Static and quasi-static problems}
+  \item \statusinprogress{Dynamic problems (with inertia)}
+  \item \statusdone{Infinitesimal strains}
+  \item \statusinprogress{Small strain}
+  \item \statusdone{Gravitational body forces}
+  \item \statusdone{Body forces}
+  \item Bulk rheologies (constitutive models)
+    \begin{itemize}
+    \item \statusdone{Isotropic, linear elasticity}
+    \item \statusdone{Isotropic, linear Maxwell viscoelasticity}
+    \item \statusdone{Isotropic, linear generalized Maxwell viscoelasticity}
+    \item \statusdone{Isotropic, power-law viscoelasticity}
+    \item \statusinprogress{Isotropic, Drucker-Prager elastoplasticity}
+    \end{itemize}
+  \end{itemize}
+  \vfill\hfill%
+  \begin{minipage}{0.25\textwidth}
+    \statusdone{Done}\\
+    %\statusbuggy{Buggy}\\
+    \statusinprogress{In Progress}\\
+    \statuslater{Coming Later}
+  \end{minipage}
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{PyLith v5.0: Governing Equations}
+  \summary{}
+
+  Poroelasticity
+  \begin{itemize}
+  \item \statusdone{Static and quasi-static problems}
+  \item \statusdone{Infinitesimal strains}
+  \item \statusdone{Gravitational body forces}
+  \item \statusdone{Body forces}
+  \item Bulk rheologies (constitutive models)
+    \begin{itemize}
+    \item \statusdone{Isotropic, linear elasticity}
+    \item \statusinprogress{Isotropic, linear viscoelasticity}
+    \end{itemize}
+  \item \statusdone{Prescribed slip without poroelastic coupling across fault}
+  \item \statusinprogress{Prescribed slip with poroelastic fault properties}
+  \end{itemize}
+  \vfill\hfill%
+  \begin{minipage}{0.25\textwidth}
+    \statusdone{Done}\\
+    %\statusbuggy{Buggy}\\
+    \statusinprogress{In Progress}\\
+    \statuslater{Coming Later}
+  \end{minipage}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{PyLith v5.0: Governing Equations}
+  \summary{}
+
+  Incompressible elasticity
+  \begin{itemize}
+  \item \statusdone{Static and quasi-static problems}
+  \item \statusdone{Infinitesimal strains}
+  \item \statusdone{Gravitational body forces}
+  \item \statusdone{Body forces}
+  \item Bulk rheologies (constitutive models)
+    \begin{itemize}
+    \item \statusdone{Isotropic, linear elasticity}
+    \end{itemize}
+  \end{itemize}
+
+  \vfill\hfill%
+  \begin{minipage}{0.25\textwidth}
+    \statusdone{Done}\\
+    %\statusbuggy{Buggy}\\
+    \statusinprogress{In Progress}\\
+    \statuslater{Coming Later}
+  \end{minipage}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{PyLith v5.0: Boundary and Interface Conditions}
+  \summary{}
+
+  \begin{itemize}
+  \item Boundary conditions
+    \begin{itemize}
+    \item \statusdone{Simple time-dependent Dirichlet boundary conditions}
+    \item \statusdone{Simple time-dependent Neumann (traction) boundary conditions}
+    \item \statusdone{Absorbing boundary conditions}
+    \item \statuslater{Boundary conditions with complex spatial and temporal variations}
+    \end{itemize}
+  \item Interface conditions
+    \begin{itemize}
+    \item \statusdone{Kinematic (prescribed slip) fault interfaces w/multiple ruptures}
+    \item \statusinprogress{Dynamic (friction) fault interfaces}
+      \begin{itemize}
+      \item \statusinprogress{Static friction}
+      \item \statuslater{Linear slip-weakening}
+      \item \statuslater{Linear time-weakening}
+      \item \statuslater{Dieterich-Ruina rate and state friction w/aging law}
+      \end{itemize}
+    \end{itemize}
+  \end{itemize}
+  \hfill%
+  \begin{minipage}{0.25\textwidth}
+    \statusdone{Done}\\
+    %\statusbuggy{Buggy}\\
+    \statusinprogress{In Progress}\\
+    \statuslater{Coming Later}
+  \end{minipage}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{PyLith v5.0: Other Features}
+  \summary{}
+
+  \begin{itemize}
+  \item Importing meshes
+    \begin{itemize}
+    \item \statusdone{Gmsh}
+    \item \statusdone{Cubit: Exodus II}
+    \item \statusdone{ASCII: PyLith mesh ASCII format (intended for toy problems only)}
+    \item \statusdone{PETSc HDF5: parallel mesh loading}
+    \end{itemize}
+  \item \statusdone{Initial conditions}
+  \item Output: HDF5 and VTU files
+    \begin{itemize}
+    \item \statusdone{Solution over domain}
+    \item \statusdone{Solution over domain boundary}
+    \item \statusdone{Solution interpolated to user-specified points w/station
+      names}
+    \item \statusdone{Solution over materials and boundary conditions}
+    \item \statusdone{State variables (e.g., stress and strain) for each material}
+    \item \statusdone{Fault information (e.g., slip and tractions)}
+    \end{itemize}
+ \end{itemize}
+  \hfill%
+  \begin{minipage}{0.25\textwidth}
+    \statusdone{Done}\\
+    %\statusbuggy{Buggy}\\
+    \statusinprogress{In Progress}\\
+    \statuslater{Coming Later}
+  \end{minipage}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{PyLith v5.0: Other Features  (cont.)}
+  \summary{}
+
+  \begin{itemize}
+  \item \statusdone{Automatic conversion of units for all parameters}
+  \item \statusdone{Parallel uniform global refinement}
+  \item \statusdone{PETSc linear and nonlinear solvers}
+  \item \statusdone{Output of simulation progress estimates runtime}
+  \item \statusdone{Default PETSc options based on material (governing equation)}
+ \end{itemize}
+  \vfill\hfill%
+  \begin{minipage}{0.25\textwidth}
+    \statusdone{Done}\\
+    %\statusbuggy{Buggy}\\
+    \statusinprogress{In Progress}\\
+    \statuslater{Coming Later}
+  \end{minipage}
+
+\end{frame}
+
+
+% ========================================================== SECTION
+\section{Using PyLith}
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Overview of PyLith Workflow}
+  \summary{}
+
+  \includefigure[height=7.0cm]{figs/user-workflow}
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Finite-Element Mesh}
+  \summary{}
+
+  \begin{minipage}{0.40\textwidth}
+    \includefigure[width=\textwidth]{figs/mesh-quad}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.58\textwidth}
+    \includefigure[width=\textwidth]{figs/mesh-tet}
+  \end{minipage}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Code Architecture and Dependencies}
+  \summary{}
+
+  \includefigure[width=\textwidth]{figs/pylith-packages}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Pyre Framework}
+  \summary{}
+
+  \begin{minipage}{0.6\textwidth}
+    \begin{itemize}
+      \item Component-based architecture for building flexible scientific applications
+      \item Capture user-input with defaults and validation
+      \item Units management
+      \item Integrated C++ and Python logging
+      \item Launching MPI jobs
+      \end{itemize}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.38\textwidth}
+    \includefigure[width=\textwidth]{figs/pyre-component}
+  \end{minipage}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{A Pyre application is a hierarchy of components}
+  \summary{}
+
+  \includefigure[height=7.2cm]{figs/component-hierarchy}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Portable Extensible Toolkit for Scientific Computation (PETSc)}
+  \summary{\url{petsc.org}}
+
+  \begin{itemize}
+    \item Toolkit for solving partial differential equations (PDEs)
+    \item Solvers + preconditioners
+    \item Parallel data structures (vectors, matrices)
+    \item Finite-element data structures
+    \item Mesh input (Gmsh, \ldots) and HDF5 output
+  \end{itemize}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Meshing Software Compatible with PyLith}
+  \summary{}
+
+  \begin{itemize}
+    \hitem{Gmsh}
+    \begin{itemize}
+      \item Simple GUI
+      \item Linux, Windows, and macOS
+      \item Open-source; distributed via PyPI
+      \item Scripting with Python or Gmsh-specific scripting language
+    \end{itemize}
+    \hitem{Cubit}
+    \begin{itemize}
+      \item User-friendly GUI
+      \item Linux and Windows; macOS no longer supported
+      \item Closed source; free for government use
+      \item Scripting with Python or Cubit-specific scripting language
+    \end{itemize}
+    \hitem{PyLith-specific ASCII files}
+    \begin{itemize}
+      \item Simple text files
+      \item Good for toy examples and testing
+    \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Defaults, Modularity, and Extensibility}
+  \summary{}
+
+  \begin{itemize}
+    \hitem{Defaults target quasi-static elasticity}
+    \begin{itemize}
+    \item Time-dependent problem
+    \item Elasticity governing equation
+    \item Linear, isotropic elastic bulk rheology
+    \item Dirichlet (displacement) boundary conditions
+    \end{itemize}
+    \hitem{General defaults}
+    \begin{itemize}
+    \item SimpleDB spatial database
+    \item Write data to HDF5 files
+    \end{itemize}
+    \hitem{Modular and Extensible}
+    \begin{itemize}
+    \item Select alternative components at runtime
+    \item Additional alternative components can be added without modifying PyLith
+    \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}[fragile]
+  \frametitle{Parameter Files}
+  \summary{Simple syntax for specifying parameters for properties and components}
+
+  Syntax\vspace*{-4pt}%
+  \begin{cfgcode}
+    [pylithapp.COMPONENT.SUBCOMPONENT]
+    COMPONENT = OBJECT
+    PARAMETER = VALUE
+  \end{cfgcode}
+
+  \vspace*{-0pt}%
+  Example\vspace*{-4pt}%
+  \begin{cfgcode}
+      [pylithapp.problem]
+      bc = [bc_xneg, bc_xpos]
+      bc.bc_xneg = pylith.bc.DirichletTimeDependent
+      bc.bc_xpos = pylith.bc.DirichletTimeDependent
+
+      [pylithapp.problem.bc.bc_xpos]
+      constrained_dof = [0]
+      label = boundary_xpos
+
+      db_auxiliary_field = spatialdata.spatialdb.UniformDB
+      db_auxiliary_field.description = Dirichlet BC on +x boundary
+      db_auxiliary_field.values = [initial_amplitude_x, initial_amplitude_y]
+      db_auxiliary_field.data = [+2.0*m, 0*m]
+    \end{cfgcode}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Spatial Databases}
+  \summary{User-specified field/value in space for properties and boundary condition values.}
+
+  \begin{itemize}
+ \item Examples
+    \begin{itemize}
+    \item Uniform value for Dirichlet BC (0D)
+    \item Piecewise linear variation in tractions for Neumann BC (1D)
+    \item Distribution of slip on a fault (2D)
+    \item 3D seismic velocity model (3D)
+    \end{itemize}\pause
+  \item Generally independent of discretization for problem\pause
+  \item Available spatial databases
+    \begin{description}
+    \item[AnalyticDB] Analytical functional form
+    \item[UniformDB] Optimized for uniform value
+    \item[SimpleDB] Arbitrarily distributed points for variations in 0D, 1D, 2D, or 3D
+    \item[SimpleGridDB] Logically gridded points for variations in 1D, 2D, or 3D
+    \item[ZeroDB] Special case of UniformDB with zero values
+    \end{description}
+ \end{itemize}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}[t]
+  \frametitle{Creating a Simulation}
+  \summary{}
+
+  \begin{enumerate}
+  \item Create a diagram of the boundary value problem
+  \item Generate the finite-element mesh
+    \begin{onlyenv}<2>
+      \begin{enumerate}
+      \item Create a diagram of the geometry
+      \item Create the geometry
+      \item Mark boundaries (Gmsh)
+      \item Generate the mesh
+      \item \important{Check mesh quality}
+      \end{enumerate}
+    \end{onlyenv}
+  \item Create the parameter file(s)
+    \begin{onlyenv}<3>
+      \begin{enumerate}
+      \item Select the governing equation (material)
+      \item Set solution field based on governing equation
+      \item Set solution field basis order based on spatial variation of solution
+      \item Choose output (domain, boundary, points) and fields
+      \item Set materials and bulk rheologies based on governing equation
+      \item Set faults and ruptures
+      \item Set boundary conditions
+      \item Set basis order of auxiliary subfields based on spatial variation
+      \item Set metadata
+      \end{enumerate}
+    \end{onlyenv}
+  \item Create the spatial databases
+    \begin{onlyenv}<4>
+      \begin{enumerate}
+      \item Select the data dimension (point=0, line=1, surface=2, volume=3)
+      \item Select spatial database implementation
+        \begin{itemize}
+        \item \pylith{AnalyticalDB}
+        \item \pylith{UniformDB}
+        \item \pylith{SimpleDB} Irregular point distribution
+        \item \pylith{SimpleGridDB} Points on logical grid aligned with coordinate axes
+        \end{itemize}
+      \end{enumerate}
+    \end{onlyenv}
+  \end{enumerate}
+
+\end{frame}
+
+
+% ------------------------------------------------------------ SLIDE
+\begin{frame}
+  \frametitle{Getting Started}
+  \summary{}
+
+  \begin{itemize}
+  \hitem{Read the User Guide sections of the PyLith Manual} \url{https://pylith.readthedocs.io}
+  \hitem{Do not ignore error messages and warnings!}
+  \item Use an example or benchmark as a starting point
+  \hitem{PyLith webpage} \url{https://geodynamics.org/resources/pylith}
+    \begin{itemize}
+    \item Binary packages for Linux (amd64 Linux and WSL on Windows) and macOS (arm64)
+    \item Installer utility for building from source on a cluster
+    \item Users tab
+        \begin{itemize}
+        \item Manual
+        \item Tutorials
+        \item CIG Community Forum
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+
+% ======================================================================
+\end{document}
+
+
+% End of file
